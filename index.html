@@ -1,0 +1,2143 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Внутрішня енергія тіл. Кількість теплоти | Фізика для медиків</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #059669;
+            --accent: #f59e0b;
+            --danger: #dc2626;
+            --bg: #f0f9ff;
+            --card: #ffffff;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+            --gradient-warm: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+            --gradient-cool: linear-gradient(135deg, #06b6d4 0%, #2563eb 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: var(--gradient);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header .author {
+            margin-top: 1rem;
+            font-size: 0.95rem;
+            opacity: 0.85;
+            position: relative;
+            z-index: 1;
+            background: rgba(255,255,255,0.15);
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+        }
+
+        /* Navigation */
+        .nav {
+            background: white;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-btn {
+            padding: 0.6rem 1.2rem;
+            border: 2px solid var(--primary);
+            background: white;
+            color: var(--primary);
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid var(--border);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+
+        .card h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card h3 {
+            color: var(--primary-dark);
+            margin: 1.2rem 0 0.6rem;
+            font-size: 1.2rem;
+        }
+
+        .formula-box {
+            background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            text-align: center;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            position: relative;
+        }
+
+        .formula-box .formula-label {
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: var(--primary);
+            color: white;
+            padding: 2px 12px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .formula-box small {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: var(--text-light);
+            margin-top: 0.5rem;
+        }
+
+        .med-note {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-left: 4px solid var(--accent);
+            border-radius: 0 12px 12px 0;
+            padding: 1.2rem;
+            margin: 1rem 0;
+        }
+
+        .med-note::before {
+            content: '🏥 Медичний контекст';
+            display: block;
+            font-weight: 700;
+            color: #92400e;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .info-item {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .info-item h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        /* Molecule Animation */
+        .molecule-container {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(180deg, #1e293b 0%, #334155 100%);
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .molecule {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #60a5fa, #2563eb);
+            box-shadow: 0 0 10px rgba(96, 165, 250, 0.5);
+        }
+
+        .temp-control {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 1rem 0;
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: 12px;
+        }
+
+        .temp-control input[type="range"] {
+            flex: 1;
+            height: 8px;
+            -webkit-appearance: none;
+            background: linear-gradient(90deg, #3b82f6, #ef4444);
+            border-radius: 4px;
+            outline: none;
+        }
+
+        .temp-control input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: white;
+            border: 3px solid var(--primary);
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .temp-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            min-width: 80px;
+            text-align: center;
+        }
+
+        /* Calculator */
+        .calc-container {
+            background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 1.5rem 0;
+        }
+
+        .calc-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .calc-tab {
+            padding: 0.7rem 1.5rem;
+            border: none;
+            background: white;
+            color: var(--text);
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .calc-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .calc-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            color: var(--text);
+            font-size: 0.9rem;
+        }
+
+        .form-group input, .form-group select {
+            padding: 0.8rem;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .calc-btn {
+            padding: 1rem 2rem;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .calc-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+        }
+
+        .calc-result {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--secondary);
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .calc-result.show {
+            display: block;
+        }
+
+        /* Quiz */
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .quiz-progress {
+            background: var(--border);
+            height: 10px;
+            border-radius: 5px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .quiz-progress-bar {
+            height: 100%;
+            background: var(--gradient);
+            border-radius: 5px;
+            transition: width 0.5s ease;
+        }
+
+        .quiz-question {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--text);
+        }
+
+        .quiz-question .q-number {
+            color: var(--primary);
+            margin-right: 0.5rem;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .quiz-option {
+            padding: 1.2rem 1.5rem;
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+            text-align: left;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--primary);
+            background: #eff6ff;
+            transform: translateX(5px);
+        }
+
+        .quiz-option.correct {
+            border-color: var(--secondary);
+            background: #ecfdf5;
+            color: var(--secondary);
+        }
+
+        .quiz-option.wrong {
+            border-color: var(--danger);
+            background: #fef2f2;
+            color: var(--danger);
+        }
+
+        .quiz-option.disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .quiz-feedback {
+            margin-top: 1.5rem;
+            padding: 1.2rem;
+            border-radius: 12px;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .quiz-feedback.show {
+            display: block;
+        }
+
+        .quiz-feedback.correct {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            color: #065f46;
+        }
+
+        .quiz-feedback.wrong {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+        }
+
+        .quiz-next {
+            margin-top: 1.5rem;
+            padding: 0.8rem 2rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: none;
+            transition: all 0.3s;
+        }
+
+        .quiz-next.show {
+            display: inline-block;
+        }
+
+        .quiz-next:hover {
+            background: var(--primary-dark);
+        }
+
+        .quiz-score {
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .quiz-score .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: var(--gradient);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0 auto 1.5rem;
+        }
+
+        /* Interactive Cards */
+        .flip-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .flip-card {
+            perspective: 1000px;
+            height: 220px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .flip-card-front {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .flip-card-front .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .flip-card-back {
+            background: white;
+            border: 2px solid var(--primary);
+            transform: rotateY(180deg);
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+
+        /* Table */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .data-table th {
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .data-table td {
+            padding: 0.9rem 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .data-table tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        .data-table tr:hover {
+            background: #eff6ff;
+        }
+
+        /* Accordion */
+        .accordion {
+            margin: 1rem 0;
+        }
+
+        .accordion-item {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 0.8rem;
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            padding: 1.2rem 1.5rem;
+            background: #f8fafc;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+        }
+
+        .accordion-header:hover {
+            background: #eff6ff;
+        }
+
+        .accordion-header .arrow {
+            transition: transform 0.3s;
+        }
+
+        .accordion-item.open .accordion-header .arrow {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            padding: 0 1.5rem;
+        }
+
+        .accordion-item.open .accordion-content {
+            max-height: 500px;
+            padding: 1.5rem;
+        }
+
+        /* Heat Transfer Animation */
+        .heat-demo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            padding: 2rem;
+            background: #1e293b;
+            border-radius: 16px;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        .heat-object {
+            width: 120px;
+            height: 120px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+            font-size: 1.1rem;
+            transition: all 1s ease;
+        }
+
+        .heat-object.hot {
+            background: linear-gradient(135deg, #ef4444, #f97316);
+            box-shadow: 0 0 30px rgba(239, 68, 68, 0.5);
+        }
+
+        .heat-object.cold {
+            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.5);
+        }
+
+        .heat-arrow {
+            font-size: 2rem;
+            color: #fbbf24;
+            animation: heatFlow 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heatFlow {
+            0%, 100% { transform: translateX(0); opacity: 0.5; }
+            50% { transform: translateX(10px); opacity: 1; }
+        }
+
+        /* Summary */
+        .summary-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .summary-list li {
+            padding: 0.8rem 0;
+            padding-left: 2rem;
+            position: relative;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .summary-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1e293b;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer p {
+            opacity: 0.8;
+            margin: 0.3rem 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.5rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+
+            .formula-box {
+                font-size: 1.1rem;
+            }
+
+            .nav-btn {
+                padding: 0.5rem 0.8rem;
+                font-size: 0.8rem;
+            }
+
+            .heat-demo {
+                flex-direction: column;
+            }
+
+            .heat-arrow {
+                transform: rotate(90deg);
+            }
+        }
+
+        /* Tooltip */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            border-bottom: 2px dotted var(--primary);
+            cursor: help;
+        }
+
+        .tooltip .tooltip-text {
+            visibility: hidden;
+            background: #1e293b;
+            color: white;
+            text-align: center;
+            padding: 0.8rem;
+            border-radius: 8px;
+            position: absolute;
+            z-index: 10;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 250px;
+            font-size: 0.85rem;
+            font-weight: 400;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* Highlight */
+        .highlight {
+            background: linear-gradient(120deg, #fef3c7 0%, #fde68a 100%);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .key-term {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* Progress indicator */
+        .reading-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: var(--gradient-warm);
+            z-index: 1000;
+            transition: width 0.1s;
+        }
+
+        .btn-reset {
+            padding: 0.8rem 2rem;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.3s;
+        }
+
+        .btn-reset:hover {
+            background: #047857;
+            transform: translateY(-2px);
+        }
+
+        .emoji-large {
+            font-size: 2rem;
+            margin-right: 0.5rem;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="reading-progress" id="readingProgress"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <h1>🔬 Внутрішня енергія тіл. Кількість теплоти</h1>
+        <p class="subtitle">Фізика для студентів 1 курсу медичного коледжу</p>
+        <div class="author">👨‍🏫 Підготував викладач фізики і астрономії Анікушин Роман Сергійович</div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <button class="nav-btn active" onclick="showSection('theory')">📖 Теорія</button>
+            <button class="nav-btn" onclick="showSection('animation')">⚛️ Анімація</button>
+            <button class="nav-btn" onclick="showSection('calculator')">🧮 Калькулятор</button>
+            <button class="nav-btn" onclick="showSection('medical')">🏥 У медицині</button>
+            <button class="nav-btn" onclick="showSection('cards')">🃏 Картки</button>
+            <button class="nav-btn" onclick="showSection('quiz')">📝 Тест</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- THEORY SECTION -->
+        <section id="theory" class="section active">
+            <div class="card">
+                <h2><span class="emoji-large">🌡️</span> Внутрішня енергія</h2>
+                <p><span class="key-term">Внутрішня енергія</span> — це сумарна енергія всіх частинок, з яких складається тіло. Вона включає:</p>
+                
+                <div class="info-grid">
+                    <div class="info-item">
+                        <h4>⚡ Кінетична енергія</h4>
+                        <p>Енергія хаотичного (теплового) руху молекул та атомів. Чим вища температура — тим інтенсивніший рух частинок.</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>🔗 Потенціальна енергія</h4>
+                        <p>Енергія взаємодії між частинками (міжатомні та міжмолекулярні сили). Залежить від відстані між частинками та агрегатного стану.</p>
+                    </div>
+                </div>
+
+                <div class="formula-box">
+                    <span class="formula-label">ФОРМУЛА</span>
+                    U = E<sub>кін</sub> + E<sub>пот</sub>
+                    <small>U — внутрішня енергія (Дж), E<sub>кін</sub> — кінетична енергія частинок, E<sub>пот</sub> — потенціальна енергія взаємодії</small>
+                </div>
+
+                <div class="med-note">
+                    Внутрішня енергія тіла людини визначає його тепловий стан. Порушення теплового балансу призводить до гіпертермії (перегрівання) або гіпотермії (переохолодження), що є критичними станами в медицині.
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><span class="emoji-large">🔄</span> Способи зміни внутрішньої енергії</h2>
+                
+                <div class="two-col">
+                    <div class="info-item">
+                        <h4>🔥 Теплопередача</h4>
+                        <p>Зміна внутрішньої енергії без виконання механічної роботи. Відбувається при контакті тіл з різною температурою.</p>
+                        <ul style="margin-top: 0.5rem; padding-left: 1.2rem;">
+                            <li><strong>Теплопровідність</strong> — передача енергії при безпосередньому контакті</li>
+                            <li><strong>Конвекція</strong> — перенесення енергії потоками рідини/газу</li>
+                            <li><strong>Випромінювання</strong> — передача енергії електромагнітними хвилями</li>
+                        </ul>
+                    </div>
+                    <div class="info-item">
+                        <h4>⚙️ Виконання роботи</h4>
+                        <p>Зміна внутрішньої енергії внаслідок механічної дії на тіло.</p>
+                        <ul style="margin-top: 0.5rem; padding-left: 1.2rem;">
+                            <li>Тертя (нагрівання рук)</li>
+                            <li>Стискання газу (нагрівання)</li>
+                            <li>Розширення газу (охолодження)</li>
+                            <li>Удар, деформація</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="formula-box">
+                    <span class="formula-label">ПЕРШИЙ ЗАКОН ТЕРМОДИНАМІКИ</span>
+                    ΔU = Q + A
+                    <small>ΔU — зміна внутрішньої енергії, Q — кількість теплоти, A — робота зовнішніх сил</small>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><span class="emoji-large">🔥</span> Кількість теплоти</h2>
+                <p><span class="key-term">Кількість теплоти (Q)</span> — це енергія, яку тіло отримує або віддає в процесі теплопередачі.</p>
+
+                <h3>1. Нагрівання / охолодження тіла:</h3>
+                <div class="formula-box">
+                    <span class="formula-label">ОСНОВНА ФОРМУЛА</span>
+                    Q = c · m · Δt
+                    <small>Q — кількість теплоти (Дж), c — питома теплоємність (Дж/(кг·°C)), m — маса (кг), Δt = t₂ − t₁ — зміна температури (°C)</small>
+                </div>
+
+                <h3>2. Плавлення / кристалізація:</h3>
+                <div class="formula-box">
+                    <span class="formula-label">ФАЗОВИЙ ПЕРЕХІД</span>
+                    Q = λ · m
+                    <small>λ — питома теплота плавлення (Дж/кг), m — маса (кг)</small>
+                </div>
+
+                <h3>3. Випаровування / конденсація:</h3>
+                <div class="formula-box">
+                    <span class="formula-label">ФАЗОВИЙ ПЕРЕХІД</span>
+                    Q = L · m
+                    <small>L — питома теплота пароутворення (Дж/кг), m — маса (кг)</small>
+                </div>
+
+                <h3>4. Згоряння палива:</h3>
+                <div class="formula-box">
+                    <span class="formula-label">ГОРІННЯ</span>
+                    Q = q · m
+                    <small>q — питома теплота згоряння (Дж/кг), m — маса палива (кг)</small>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><span class="emoji-large">📊</span> Питома теплоємність деяких речовин</h2>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Речовина</th>
+                            <th>c, Дж/(кг·°C)</th>
+                            <th>Медичне значення</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>💧 Вода</td>
+                            <td>4200</td>
+                            <td>Основа терморегуляції організму</td>
+                        </tr>
+                        <tr>
+                            <td>🩸 Кров</td>
+                            <td>~3600</td>
+                            <td>Транспорт тепла в організмі</td>
+                        </tr>
+                        <tr>
+                            <td>🧬 Тканини тіла</td>
+                            <td>~3500</td>
+                            <td>Теплоємність біологічних тканин</td>
+                        </tr>
+                        <tr>
+                            <td>🧊 Лід</td>
+                            <td>2100</td>
+                            <td>Кріотерапія, холодні компреси</td>
+                        </tr>
+                        <tr>
+                            <td>💨 Повітря</td>
+                            <td>1000</td>
+                            <td>Інгаляції, дихальна терморегуляція</td>
+                        </tr>
+                        <tr>
+                            <td>🥈 Срібло</td>
+                            <td>250</td>
+                            <td>Медичні інструменти</td>
+                        </tr>
+                        <tr>
+                            <td>🔩 Сталь</td>
+                            <td>500</td>
+                            <td>Хірургічні інструменти</td>
+                        </tr>
+                        <tr>
+                            <td>🍶 Спирт етиловий</td>
+                            <td>2500</td>
+                            <td>Розтирання, антисептики</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="med-note">
+                    Висока питома теплоємність води (4200 Дж/(кг·°C)) пояснює, чому організм людини (на 60-70% складається з води) ефективно підтримує стабільну температуру тіла. Вода поглинає велику кількість теплоти при незначній зміні температури.
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><span class="emoji-large">📐</span> Рівняння теплового балансу</h2>
+                <p>При теплообміні між тілами в ізольованій системі:</p>
+                <div class="formula-box">
+                    <span class="formula-label">ТЕПЛОВИЙ БАЛАНС</span>
+                    Q<sub>віддане</sub> = Q<sub>отримане</sub>
+                    <small>c₁m₁(t₁ − t) = c₂m₂(t − t₂), де t — кінцева температура рівноваги</small>
+                </div>
+                <div class="med-note">
+                    Принцип теплового балансу використовується при розрахунку температури інфузійних розчинів, при змішуванні лікарських препаратів різної температури, а також при моделюванні теплообміну в організмі.
+                </div>
+            </div>
+        </section>
+
+        <!-- ANIMATION SECTION -->
+        <section id="animation" class="section">
+            <div class="card">
+                <h2><span class="emoji-large">⚛️</span> Молекулярна анімація: вплив температури</h2>
+                <p>Змінюйте температуру та спостерігайте, як змінюється швидкість руху молекул. Це демонструє зв'язок між температурою та кінетичною енергією частинок.</p>
+                
+                <div class="molecule-container" id="moleculeContainer"></div>
+                
+                <div class="temp-control">
+                    <span>❄️</span>
+                    <input type="range" id="tempSlider" min="0" max="100" value="30">
+                    <span>🔥</span>
+                    <div class="temp-value" id="tempDisplay">30°C</div>
+                </div>
+                <p style="text-align: center; color: var(--text-light); font-size: 0.9rem;">
+                    ← Переміщуйте повзунок, щоб змінити температуру →
+                </p>
+            </div>
+
+            <div class="card">
+                <h2><span class="emoji-large">🔥</span> Демонстрація теплопередачі</h2>
+                <p>Натисніть кнопку, щоб побачити процес вирівнювання температур між гарячим і холодним тілами.</p>
+                
+                <div class="heat-demo" id="heatDemo">
+                    <div class="heat-object hot" id="hotObject">80°C</div>
+                    <div class="heat-arrow" id="heatArrow">➡️➡️➡️</div>
+                    <div class="heat-object cold" id="coldObject">20°C</div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 1rem;">
+                    <button class="calc-btn" style="width: auto; display: inline-block;" onclick="startHeatTransfer()">
+                        ▶️ Запустити теплопередачу
+                    </button>
+                    <button class="btn-reset" onclick="resetHeatDemo()">🔄 Скинути</button>
+                </div>
+                <p id="heatStatus" style="text-align: center; margin-top: 1rem; font-weight: 600; color: var(--primary);"></p>
+            </div>
+
+            <div class="card">
+                <h2><span class="emoji-large">📈</span> Графік нагрівання та плавлення</h2>
+                <p>Інтерактивний графік показує зміну температури при нагріванні льоду до перетворення на пару.</p>
+                <canvas id="phaseChart" width="700" height="350" style="width: 100%; max-width: 700px; margin: 0 auto; display: block; background: #f8fafc; border-radius: 12px; border: 1px solid var(--border);"></canvas>
+                <div style="text-align: center; margin-top: 1rem;">
+                    <button class="calc-btn" style="width: auto; display: inline-block;" onclick="animatePhaseChart()">
+                        ▶️ Показати процес нагрівання
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- CALCULATOR SECTION -->
+        <section id="calculator" class="section">
+            <div class="card">
+                <h2><span class="emoji-large">🧮</span> Калькулятор кількості теплоти</h2>
+                <p>Оберіть тип розрахунку та введіть необхідні дані.</p>
+
+                <div class="calc-tabs">
+                    <button class="calc-tab active" onclick="switchCalc('heating')">🌡️ Нагрівання</button>
+                    <button class="calc-tab" onclick="switchCalc('melting')">🧊 Плавлення</button>
+                    <button class="calc-tab" onclick="switchCalc('boiling')">💨 Випаровування</button>
+                    <button class="calc-tab" onclick="switchCalc('balance')">⚖️ Тепловий баланс</button>
+                </div>
+
+                <!-- Heating Calculator -->
+                <div id="calc-heating" class="calc-form-container">
+                    <div class="calc-form">
+                        <div class="form-group">
+                            <label>Маса тіла (кг):</label>
+                            <input type="number" id="heat-mass" placeholder="Наприклад: 2" step="0.01" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Питома теплоємність c (Дж/(кг·°C)):</label>
+                            <select id="heat-capacity">
+                                <option value="4200">Вода (4200)</option>
+                                <option value="3600">Кров (~3600)</option>
+                                <option value="3500">Тканини тіла (~3500)</option>
+                                <option value="2100">Лід (2100)</option>
+                                <option value="1000">Повітря (1000)</option>
+                                <option value="2500">Спирт (2500)</option>
+                                <option value="500">Сталь (500)</option>
+                                <option value="900">Алюміній (900)</option>
+                                <option value="custom">Інше (ввести вручну)</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="custom-capacity-group" style="display: none;">
+                            <label>Введіть c (Дж/(кг·°C)):</label>
+                            <input type="number" id="heat-custom-c" placeholder="Введіть значення" step="1" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Початкова температура t₁ (°C):</label>
+                            <input type="number" id="heat-t1" placeholder="Наприклад: 20" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label>Кінцева температура t₂ (°C):</label>
+                            <input type="number" id="heat-t2" placeholder="Наприклад: 80" step="0.1">
+                        </div>
+                    </div>
+                    <button class="calc-btn" onclick="calculateHeat()">🔥 Розрахувати Q</button>
+                    <div class="calc-result" id="heat-result"></div>
+                </div>
+
+                <!-- Melting Calculator -->
+                <div id="calc-melting" class="calc-form-container" style="display: none;">
+                    <div class="calc-form">
+                        <div class="form-group">
+                            <label>Маса речовини (кг):</label>
+                            <input type="number" id="melt-mass" placeholder="Наприклад: 0.5" step="0.01" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Питома теплота плавлення λ (Дж/кг):</label>
+                            <select id="melt-lambda">
+                                <option value="334000">Лід (334 000)</option>
+                                <option value="25000">Свинець (25 000)</option>
+                                <option value="102000">Алюміній (102 000)</option>
+                                <option value="270000">Залізо (270 000)</option>
+                                <option value="custom">Інше (ввести вручну)</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="custom-lambda-group" style="display: none;">
+                            <label>Введіть λ (Дж/кг):</label>
+                            <input type="number" id="melt-custom-l" placeholder="Введіть значення" step="1" min="0">
+                        </div>
+                    </div>
+                    <button class="calc-btn" onclick="calculateMelting()">🧊 Розрахувати Q</button>
+                    <div class="calc-result" id="melt-result"></div>
+                </div>
+
+                <!-- Boiling Calculator -->
+                <div id="calc-boiling" class="calc-form-container" style="display: none;">
+                    <div class="calc-form">
+                        <div class="form-group">
+                            <label>Маса рідини (кг):</label>
+                            <input type="number" id="boil-mass" placeholder="Наприклад: 1" step="0.01" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Питома теплота пароутворення L (Дж/кг):</label>
+                            <select id="boil-L">
+                                <option value="2260000">Вода (2 260 000)</option>
+                                <option value="860000">Спирт (860 000)</option>
+                                <option value="200000">Ефір (200 000)</option>
+                                <option value="custom">Інше (ввести вручну)</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="custom-L-group" style="display: none;">
+                            <label>Введіть L (Дж/кг):</label>
+                            <input type="number" id="boil-custom-L" placeholder="Введіть значення" step="1" min="0">
+                        </div>
+                    </div>
+                    <button class="calc-btn" onclick="calculateBoiling()">💨 Розрахувати Q</button>
+                    <div class="calc-result" id="boil-result"></div>
+                </div>
+
+                <!-- Balance Calculator -->
+                <div id="calc-balance" class="calc-form-container" style="display: none;">
+                    <p style="margin-bottom: 1rem; color: var(--text-light);">Змішування двох об'ємів води різної температури (без втрат теплоти):</p>
+                    <div class="calc-form">
+                        <div class="form-group">
+                            <label>Маса гарячої води m₁ (кг):</label>
+                            <input type="number" id="bal-m1" placeholder="Наприклад: 2" step="0.01" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Температура гарячої води t₁ (°C):</label>
+                            <input type="number" id="bal-t1" placeholder="Наприклад: 80" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label>Маса холодної води m₂ (кг):</label>
+                            <input type="number" id="bal-m2" placeholder="Наприклад: 3" step="0.01" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Температура холодної води t₂ (°C):</label>
+                            <input type="number" id="bal-t2" placeholder="Наприклад: 20" step="0.1">
+                        </div>
+                    </div>
+                    <button class="calc-btn" onclick="calculateBalance()">⚖️ Розрахувати температуру суміші</button>
+                    <div class="calc-result" id="balance-result"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MEDICAL SECTION -->
+        <section id="medical" class="section">
+            <div class="card">
+                <h2><span class="emoji-large">🏥</span> Теплові явища в медицині</h2>
+                
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            🌡️ Терморегуляція тіла людини
+                            <span class="arrow">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Тіло людини підтримує сталу температуру ~36,6°C завдяки балансу між теплопродукцією та тепловіддачею.</p>
+                            <ul style="margin-top: 0.5rem; padding-left: 1.2rem;">
+                                <li><strong>Теплопродукція:</strong> метаболічні процеси, м'язова робота (~100 Вт у спокої)</li>
+                                <li><strong>Тепловіддача:</strong> випромінювання (60%), випаровування поту (25%), конвекція (12%), теплопровідність (3%)</li>
+                                <li><strong>Гіпоталамус</strong> — центр терморегуляції, працює як "біологічний термостат"</li>
+                            </ul>
+                            <p style="margin-top: 0.5rem;">Питома теплоємність тіла людини ≈ 3500 Дж/(кг·°C), що близьке до теплоємності води.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            ❄️ Гіпотермія та гіпертермія
+                            <span class="arrow">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p><strong>Гіпотермія</strong> — зниження температури тіла нижче 35°C:</p>
+                            <ul style="margin: 0.5rem 0; padding-left: 1.2rem;">
+                                <li>Легка: 32-35°C — тремтіння, сплутаність свідомості</li>
+                                <li>Помірна: 28-32°C — припинення тремтіння, аритмія</li>
+                                <li>Тяжка: &lt;28°C — кома, зупинка серця</li>
+                            </ul>
+                            <p><strong>Гіпертермія</strong> — підвищення температури вище 40°C:</p>
+                            <ul style="margin: 0.5rem 0; padding-left: 1.2rem;">
+                                <li>Денатурація білків при t > 42°C</li>
+                                <li>Тепловий удар, набряк мозку</li>
+                                <li>Порушення функції ферментів</li>
+                            </ul>
+                            <p>Розрахунок: для охолодження пацієнта (70 кг) з 40°C до 37°C потрібно відвести: Q = 3500 × 70 × 3 = <strong>735 000 Дж ≈ 735 кДж</strong></p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            💉 Інфузійна терапія та температура розчинів
+                            <span class="arrow">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Введення великих об'ємів холодних розчинів може спричинити гіпотермію.</p>
+                            <p style="margin-top: 0.5rem;"><strong>Приклад:</strong> Введення 2 л фізрозчину при 20°C пацієнту з температурою 37°C:</p>
+                            <p style="margin-top: 0.5rem;">Q = 4200 × 2 × (37 − 20) = <strong>142 800 Дж ≈ 143 кДж</strong></p>
+                            <p style="margin-top: 0.5rem;">Тому в реанімації розчини підігрівають до 37-40°C перед введенням!</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            🔥 Фізіотерапія: теплові процедури
+                            <span class="arrow">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <ul style="padding-left: 1.2rem;">
+                                <li><strong>Грілки, парафінотерапія:</strong> локальне нагрівання тканин для покращення кровообігу</li>
+                                <li><strong>УВЧ-терапія:</strong> нагрівання тканин високочастотним електромагнітним полем</li>
+                                <li><strong>Лазерна терапія:</strong> поглинання світлової енергії тканинами → тепло</li>
+                                <li><strong>Кріотерапія:</strong> короткочасний вплив низьких температур для зменшення запалення</li>
+                                <li><strong>Гіпертермія в онкології:</strong> нагрівання пухлини до 42-45°C для руйнування ракових клітин</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            💧 Випаровування та охолодження
+                            <span class="arrow">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Випаровування — ефективний механізм охолодження:</p>
+                            <ul style="margin: 0.5rem 0; padding-left: 1.2rem;">
+                                <li><strong>Потовиділення:</strong> 1 г поту відводить ~2400 Дж теплоти</li>
+                                <li><strong>Спиртові розтирання:</strong> спирт випаровується швидше за воду, інтенсивніше охолоджуючи шкіру</li>
+                                <li><strong>Дихання:</strong> випаровування вологи з дихальних шляхів</li>
+                            </ul>
+                            <p>При лихоманці 39°C людина виділяє до 2-3 л поту на добу, втрачаючи ~5-7 МДж теплоти.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            🫁 Дихальна система та теплообмін
+                            <span class="arrow">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p>При кожному вдиху повітря нагрівається від температури середовища до 37°C та зволожується:</p>
+                            <ul style="margin: 0.5rem 0; padding-left: 1.2rem;">
+                                <li>Об'єм вдиху: ~500 мл</li>
+                                <li>Частота дихання: 12-20 за хвилину</li>
+                                <li>За добу через легені проходить ~10 000 л повітря</li>
+                                <li>Втрати теплоти на нагрівання повітря: ~350-500 кДж/добу</li>
+                            </ul>
+                            <p>Взимку при -20°C втрати теплоти через дихання значно зростають!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><span class="emoji-large">🧪</span> Задачі з медичним змістом</h2>
+                
+                <div class="info-grid">
+                    <div class="info-item">
+                        <h4>Задача 1</h4>
+                        <p>Скільки теплоти потрібно для нагрівання 500 мл фізрозчину (c ≈ 4000 Дж/(кг·°C)) від 20°C до 37°C перед інфузією?</p>
+                        <details style="margin-top: 0.8rem;">
+                            <summary style="cursor: pointer; color: var(--primary); font-weight: 600;">Показати розв'язок</summary>
+                            <p style="margin-top: 0.5rem;">m = 0,5 кг; Δt = 37 − 20 = 17°C</p>
+                            <p>Q = cmΔt = 4000 × 0,5 × 17 = <strong>34 000 Дж = 34 кДж</strong></p>
+                        </details>
+                    </div>
+
+                    <div class="info-item">
+                        <h4>Задача 2</h4>
+                        <p>Пацієнт масою 70 кг має температуру 39°C. Скільки теплоти потрібно відвести для зниження температури до 37°C? (c тіла ≈ 3500 Дж/(кг·°C))</p>
+                        <details style="margin-top: 0.8rem;">
+                            <summary style="cursor: pointer; color: var(--primary); font-weight: 600;">Показати розв'язок</summary>
+                            <p style="margin-top: 0.5rem;">Δt = 39 − 37 = 2°C</p>
+                            <p>Q = cmΔt = 3500 × 70 × 2 = <strong>490 000 Дж = 490 кДж</strong></p>
+                        </details>
+                    </div>
+
+                    <div class="info-item">
+                        <h4>Задача 3</h4>
+                        <p>Скільки теплоти поглинає шкіра при випаровуванні 50 г спирту (L = 860 000 Дж/кг) під час розтирання?</p>
+                        <details style="margin-top: 0.8rem;">
+                            <summary style="cursor: pointer; color: var(--primary); font-weight: 600;">Показати розв'язок</summary>
+                            <p style="margin-top: 0.5rem;">m = 0,05 кг</p>
+                            <p>Q = Lm = 860 000 × 0,05 = <strong>43 000 Дж = 43 кДж</strong></p>
+                        </details>
+                    </div>
+
+                    <div class="info-item">
+                        <h4>Задача 4</h4>
+                        <p>Для холодного компресу використовують 200 г льоду при 0°C. Скільки теплоти поглине лід при повному таненні? (λ = 334 000 Дж/кг)</p>
+                        <details style="margin-top: 0.8rem;">
+                            <summary style="cursor: pointer; color: var(--primary); font-weight: 600;">Показати розв'язок</summary>
+                            <p style="margin-top: 0.5rem;">m = 0,2 кг</p>
+                            <p>Q = λm = 334 000 × 0,2 = <strong>66 800 Дж ≈ 66,8 кДж</strong></p>
+                        </details>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CARDS SECTION -->
+        <section id="cards" class="section">
+            <div class="card">
+                <h2><span class="emoji-large">🃏</span> Інтерактивні картки для запам'ятовування</h2>
+                <p>Натисніть на картку, щоб побачити відповідь. Спробуйте спочатку відповісти самостійно!</p>
+                
+                <div class="flip-cards">
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <div class="card-icon">🌡️</div>
+                                <h4>Що таке внутрішня енергія?</h4>
+                                <p style="font-size: 0.85rem; opacity: 0.8; margin-top: 0.5rem;">Натисніть для відповіді</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <p>Сумарна енергія всіх частинок тіла: кінетична енергія теплового руху + потенціальна енергія взаємодії частинок.</p>
+                                <p style="margin-top: 0.5rem; font-weight: 700;">U = E<sub>кін</sub> + E<sub>пот</sub></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <div class="card-icon">🔥</div>
+                                <h4>Формула кількості теплоти при нагріванні?</h4>
+                                <p style="font-size: 0.85rem; opacity: 0.8; margin-top: 0.5rem;">Натисніть для відповіді</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <p style="font-size: 1.3rem; font-weight: 700; color: var(--primary);">Q = c · m · Δt</p>
+                                <p style="margin-top: 0.5rem;">c — питома теплоємність, m — маса, Δt — зміна температури</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <div class="card-icon">💧</div>
+                                <h4>Чому вода має високу теплоємність?</h4>
+                                <p style="font-size: 0.85rem; opacity: 0.8; margin-top: 0.5rem;">Натисніть для відповіді</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <p>Через водневі зв'язки між молекулами H₂O. Для їх розриву потрібна додаткова енергія. c = 4200 Дж/(кг·°C) — одна з найвищих серед рідин.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <div class="card-icon">🧊</div>
+                                <h4>Що відбувається з температурою при плавленні?</h4>
+                                <p style="font-size: 0.85rem; opacity: 0.8; margin-top: 0.5rem;">Натисніть для відповіді</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <p>Температура <strong>не змінюється</strong> протягом усього процесу плавлення! Вся енергія йде на руйнування кристалічної решітки.</p>
+                                <p style="margin-top: 0.5rem; font-weight: 700;">Q = λ · m</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <div class="card-icon">🏥</div>
+                                <h4>Чому при лихоманці протирають спиртом?</h4>
+                                <p style="font-size: 0.85rem; opacity: 0.8; margin-top: 0.5rem;">Натисніть для відповіді</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <p>Спирт швидко випаровується, поглинаючи теплоту від шкіри (L = 860 кДж/кг). Це інтенсивно охолоджує тіло хворого.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <div class="card-icon">⚖️</div>
+                                <h4>Рівняння теплового балансу?</h4>
+                                <p style="font-size: 0.85rem; opacity: 0.8; margin-top: 0.5rem;">Натисніть для відповіді</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <p style="font-weight: 700; color: var(--primary);">Q<sub>віддане</sub> = Q<sub>отримане</sub></p>
+                                <p style="margin-top: 0.5rem;">В ізольованій системі теплота, віддана гарячим тілом, дорівнює теплоті, отриманій холодним.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <div class="card-icon">💨</div>
+                                <h4>Чому піт охолоджує тіло?</h4>
+                                <p style="font-size: 0.85rem; opacity: 0.8; margin-top: 0.5rem;">Натисніть для відповіді</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <p>При випаровуванні поту з поверхні шкіри поглинається теплота: Q = L·m. Для води L = 2 260 000 Дж/кг. 1 г поту відводить ~2,26 кДж!</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <div class="card-icon">🔄</div>
+                                <h4>3 способи теплопередачі?</h4>
+                                <p style="font-size: 0.85rem; opacity: 0.8; margin-top: 0.5rem;">Натисніть для відповіді</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <p><strong>1. Теплопровідність</strong> — контакт (грілка)</p>
+                                <p><strong>2. Конвекція</strong> — потоки (повітря, кров)</p>
+                                <p><strong>3. Випромінювання</strong> — ЕМ хвилі (інфрачервоне)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- QUIZ SECTION -->
+        <section id="quiz" class="section">
+            <div class="card">
+                <h2><span class="emoji-large">📝</span> Перевір свої знання!</h2>
+                <p>Тест містить 10 питань. Оберіть правильну відповідь.</p>
+                
+                <div class="quiz-container" id="quizContainer">
+                    <div class="quiz-progress">
+                        <div class="quiz-progress-bar" id="quizProgressBar" style="width: 10%"></div>
+                    </div>
+                    <div id="quizContent"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p><strong>Внутрішня енергія тіл. Кількість теплоти</strong></p>
+        <p>Фізика для студентів 1 курсу медичного коледжу</p>
+        <p>👨‍🏫 Підготував викладач фізики і астрономії <strong>Анікушин Роман Сергійович</strong></p>
+        <p style="margin-top: 1rem; font-size: 0.85rem; opacity: 0.6;">© 2026 | Інтерактивний навчальний матеріал</p>
+    </footer>
+
+    <script>
+        // Navigation
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+            window.scrollTo({ top: 200, behavior: 'smooth' });
+        }
+
+        // Reading Progress
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = (scrollTop / docHeight) * 100;
+            document.getElementById('readingProgress').style.width = progress + '%';
+        });
+
+        // Molecule Animation
+        const moleculeContainer = document.getElementById('moleculeContainer');
+        const tempSlider = document.getElementById('tempSlider');
+        const tempDisplay = document.getElementById('tempDisplay');
+        let molecules = [];
+        let animationId;
+
+        function createMolecules() {
+            moleculeContainer.innerHTML = '';
+            molecules = [];
+            const count = 25;
+            for (let i = 0; i < count; i++) {
+                const mol = document.createElement('div');
+                mol.className = 'molecule';
+                mol.style.left = Math.random() * (moleculeContainer.offsetWidth - 20) + 'px';
+                mol.style.top = Math.random() * (moleculeContainer.offsetHeight - 20) + 'px';
+                moleculeContainer.appendChild(mol);
+                molecules.push({
+                    el: mol,
+                    x: parseFloat(mol.style.left),
+                    y: parseFloat(mol.style.top),
+                    vx: (Math.random() - 0.5) * 2,
+                    vy: (Math.random() - 0.5) * 2
+                });
+            }
+        }
+
+        function animateMolecules() {
+            const speed = 0.5 + (tempSlider.value / 100) * 4;
+            const w = moleculeContainer.offsetWidth - 20;
+            const h = moleculeContainer.offsetHeight - 20;
+
+            molecules.forEach(mol => {
+                mol.x += mol.vx * speed;
+                mol.y += mol.vy * speed;
+
+                if (mol.x <= 0 || mol.x >= w) mol.vx *= -1;
+                if (mol.y <= 0 || mol.y >= h) mol.vy *= -1;
+
+                mol.x = Math.max(0, Math.min(w, mol.x));
+                mol.y = Math.max(0, Math.min(h, mol.y));
+
+                mol.el.style.left = mol.x + 'px';
+                mol.el.style.top = mol.y + 'px';
+
+                // Color based on temperature
+                const temp = tempSlider.value;
+                const r = Math.round(96 + (temp / 100) * 159);
+                const g = Math.round(165 - (temp / 100) * 100);
+                const b = Math.round(250 - (temp / 100) * 200);
+                mol.el.style.background = `radial-gradient(circle at 30% 30%, rgb(${r},${g},${b}), rgb(${Math.max(0,r-50)},${Math.max(0,g-50)},${Math.max(0,b-50)}))`;
+            });
+
+            animationId = requestAnimationFrame(animateMolecules);
+        }
+
+        tempSlider.addEventListener('input', () => {
+            tempDisplay.textContent = tempSlider.value + '°C';
+        });
+
+        createMolecules();
+        animateMolecules();
+
+        // Heat Transfer Demo
+        let heatInterval;
+        function startHeatTransfer() {
+            const hotObj = document.getElementById('hotObject');
+            const coldObj = document.getElementById('coldObject');
+            const arrow = document.getElementById('heatArrow');
+            const status = document.getElementById('heatStatus');
+            
+            let hotTemp = 80;
+            let coldTemp = 20;
+            
+            clearInterval(heatInterval);
+            status.textContent = '⏳ Теплопередача триває...';
+            
+            heatInterval = setInterval(() => {
+                if (Math.abs(hotTemp - coldTemp) < 0.5) {
+                    clearInterval(heatInterval);
+                    hotObj.textContent = Math.round(hotTemp) + '°C';
+                    coldObj.textContent = Math.round(coldTemp) + '°C';
+                    hotObj.style.background = 'linear-gradient(135deg, #f59e0b, #f97316)';
+                    coldObj.style.background = 'linear-gradient(135deg, #f59e0b, #f97316)';
+                    hotObj.style.boxShadow = '0 0 20px rgba(245, 158, 11, 0.5)';
+                    coldObj.style.boxShadow = '0 0 20px rgba(245, 158, 11, 0.5)';
+                    arrow.textContent = '⚖️';
+                    status.textContent = '✅ Теплова рівновага досягнута! t = ' + Math.round(hotTemp) + '°C';
+                    return;
+                }
+                
+                const diff = hotTemp - coldTemp;
+                hotTemp -= diff * 0.05;
+                coldTemp += diff * 0.05;
+                
+                hotObj.textContent = Math.round(hotTemp) + '°C';
+                coldObj.textContent = Math.round(coldTemp) + '°C';
+                
+                const hotRatio = (hotTemp - 20) / 60;
+                const coldRatio = (coldTemp - 20) / 60;
+                
+                hotObj.style.background = `linear-gradient(135deg, rgb(${239 - (1-hotRatio)*100}, ${68 + (1-hotRatio)*80}, ${68}), rgb(${249 - (1-hotRatio)*100}, ${115 + (1-hotRatio)*50}, ${22}))`;
+                coldObj.style.background = `linear-gradient(135deg, rgb(${59 + coldRatio*180}, ${130 - coldRatio*60}, ${246 - coldRatio*180}), rgb(${6 + coldRatio*200}, ${182 - coldRatio*80}, ${212 - coldRatio*150}))`;
+            }, 100);
+        }
+
+        function resetHeatDemo() {
+            clearInterval(heatInterval);
+            const hotObj = document.getElementById('hotObject');
+            const coldObj = document.getElementById('coldObject');
+            const arrow = document.getElementById('heatArrow');
+            const status = document.getElementById('heatStatus');
+            
+            hotObj.textContent = '80°C';
+            coldObj.textContent = '20°C';
+            hotObj.style.background = 'linear-gradient(135deg, #ef4444, #f97316)';
+            coldObj.style.background = 'linear-gradient(135deg, #3b82f6, #06b6d4)';
+            hotObj.style.boxShadow = '0 0 30px rgba(239, 68, 68, 0.5)';
+            coldObj.style.boxShadow = '0 0 30px rgba(59, 130, 246, 0.5)';
+            arrow.textContent = '➡️➡️➡️';
+            status.textContent = '';
+        }
+
+        // Phase Chart
+        function animatePhaseChart() {
+            const canvas = document.getElementById('phaseChart');
+            const ctx = canvas.getContext('2d');
+            const W = canvas.width;
+            const H = canvas.height;
+            
+            const points = [
+                {x: 0.05, y: 0.85, label: '-20°C\nЛід'},
+                {x: 0.2, y: 0.6, label: '0°C\nЛід'},
+                {x: 0.35, y: 0.6, label: '0°C\nПлавлення'},
+                {x: 0.5, y: 0.35, label: '100°C\nВода'},
+                {x: 0.7, y: 0.35, label: '100°C\nКипіння'},
+                {x: 0.9, y: 0.1, label: '>100°C\nПара'}
+            ];
+
+            let progress = 0;
+            
+            function draw() {
+                ctx.clearRect(0, 0, W, H);
+                
+                // Grid
+                ctx.strokeStyle = '#e2e8f0';
+                ctx.lineWidth = 1;
+                for (let i = 0; i <= 5; i++) {
+                    const y = 30 + i * (H - 60) / 5;
+                    ctx.beginPath();
+                    ctx.moveTo(50, y);
+                    ctx.lineTo(W - 20, y);
+                    ctx.stroke();
+                }
+                
+                // Axes
+                ctx.strokeStyle = '#334155';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(50, 20);
+                ctx.lineTo(50, H - 30);
+                ctx.lineTo(W - 20, H - 30);
+                ctx.stroke();
+                
+                // Labels
+                ctx.fillStyle = '#334155';
+                ctx.font = '12px Segoe UI';
+                ctx.textAlign = 'center';
+                ctx.fillText('Час (нагрівання) →', W / 2, H - 8);
+                ctx.save();
+                ctx.translate(15, H / 2);
+                ctx.rotate(-Math.PI / 2);
+                ctx.fillText('Температура →', 0, 0);
+                ctx.restore();
+                
+                // Draw path up to progress
+                const totalSegments = points.length - 1;
+                const currentSegment = Math.min(Math.floor(progress * totalSegments), totalSegments - 1);
+                const segmentProgress = (progress * totalSegments) - currentSegment;
+                
+                ctx.strokeStyle = '#2563eb';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(points[0].x * W, points[0].y * H);
+                
+                for (let i = 1; i <= currentSegment; i++) {
+                    ctx.lineTo(points[i].x * W, points[i].y * H);
+                }
+                
+                if (currentSegment < totalSegments) {
+                    const cx = points[currentSegment].x + (points[currentSegment + 1].x - points[currentSegment].x) * segmentProgress;
+                    const cy = points[currentSegment].y + (points[currentSegment + 1].y - points[currentSegment].y) * segmentProgress;
+                    ctx.lineTo(cx * W, cy * H);
+                }
+                ctx.stroke();
+                
+                // Draw points
+                for (let i = 0; i <= Math.min(currentSegment + 1, points.length - 1); i++) {
+                    ctx.fillStyle = i <= currentSegment ? '#2563eb' : '#94a3b8';
+                    ctx.beginPath();
+                    ctx.arc(points[i].x * W, points[i].y * H, 6, 0, Math.PI * 2);
+                    ctx.fill();
+                    
+                    ctx.fillStyle = '#334155';
+                    ctx.font = '11px Segoe UI';
+                    ctx.textAlign = 'center';
+                    const lines = points[i].label.split('\n');
+                    lines.forEach((line, li) => {
+                        ctx.fillText(line, points[i].x * W, points[i].y * H - 15 + li * 14);
+                    });
+                }
+                
+                // Phase labels
+                if (progress > 0.15) {
+                    ctx.fillStyle = '#dc2626';
+                    ctx.font = 'bold 11px Segoe UI';
+                    ctx.fillText('❄️ Нагрівання льоду', 0.12 * W, 0.75 * H);
+                }
+                if (progress > 0.3) {
+                    ctx.fillStyle = '#059669';
+                    ctx.fillText('🧊→💧 Плавлення (t=const)', 0.28 * W, 0.55 * H);
+                }
+                if (progress > 0.45) {
+                    ctx.fillStyle = '#dc2626';
+                    ctx.fillText('💧 Нагрівання води', 0.42 * W, 0.5 * H);
+                }
+                if (progress > 0.65) {
+                    ctx.fillStyle = '#7c3aed';
+                    ctx.fillText('💨 Кипіння (t=const)', 0.6 * W, 0.28 * H);
+                }
+                if (progress > 0.85) {
+                    ctx.fillStyle = '#f59e0b';
+                    ctx.fillText('☁️ Нагрівання пари', 0.8 * W, 0.2 * H);
+                }
+                
+                if (progress < 1) {
+                    progress += 0.008;
+                    requestAnimationFrame(draw);
+                }
+            }
+            
+            draw();
+        }
+
+        // Calculator
+        function switchCalc(type) {
+            document.querySelectorAll('.calc-form-container').forEach(c => c.style.display = 'none');
+            document.querySelectorAll('.calc-tab').forEach(t => t.classList.remove('active'));
+            document.getElementById('calc-' + type).style.display = 'block';
+            event.target.classList.add('active');
+        }
+
+        document.getElementById('heat-capacity').addEventListener('change', function() {
+            document.getElementById('custom-capacity-group').style.display = 
+                this.value === 'custom' ? 'flex' : 'none';
+        });
+
+        document.getElementById('melt-lambda').addEventListener('change', function() {
+            document.getElementById('custom-lambda-group').style.display = 
+                this.value === 'custom' ? 'flex' : 'none';
+        });
+
+        document.getElementById('boil-L').addEventListener('change', function() {
+            document.getElementById('custom-L-group').style.display = 
+                this.value === 'custom' ? 'flex' : 'none';
+        });
+
+        function calculateHeat() {
+            const m = parseFloat(document.getElementById('heat-mass').value);
+            let c = document.getElementById('heat-capacity').value;
+            if (c === 'custom') c = parseFloat(document.getElementById('heat-custom-c').value);
+            else c = parseFloat(c);
+            const t1 = parseFloat(document.getElementById('heat-t1').value);
+            const t2 = parseFloat(document.getElementById('heat-t2').value);
+            
+            if (isNaN(m) || isNaN(c) || isNaN(t1) || isNaN(t2)) {
+                showResult('heat-result', '⚠️ Будь ласка, заповніть усі поля!', 'var(--danger)');
+                return;
+            }
+            
+            const dt = t2 - t1;
+            const Q = c * m * dt;
+            const absQ = Math.abs(Q);
+            
+            let result = `Q = ${c} × ${m} × ${Math.abs(dt)} = <strong>${absQ.toLocaleString('uk-UA')} Дж</strong>`;
+            if (absQ >= 1000) result += ` = <strong>${(absQ/1000).toFixed(2)} кДж</strong>`;
+            if (absQ >= 1000000) result += ` = <strong>${(absQ/1000000).toFixed(3)} МДж</strong>`;
+            result += `<br><small>${dt > 0 ? '🔥 Тіло нагрівається (поглинає теплоту)' : '❄️ Тіло охолоджується (віддає теплоту)'}</small>`;
+            
+            showResult('heat-result', result, 'var(--secondary)');
+        }
+
+        function calculateMelting() {
+            const m = parseFloat(document.getElementById('melt-mass').value);
+            let lambda = document.getElementById('melt-lambda').value;
+            if (lambda === 'custom') lambda = parseFloat(document.getElementById('melt-custom-l').value);
+            else lambda = parseFloat(lambda);
+            
+            if (isNaN(m) || isNaN(lambda)) {
+                showResult('melt-result', '⚠️ Будь ласка, заповніть усі поля!', 'var(--danger)');
+                return;
+            }
+            
+            const Q = lambda * m;
+            let result = `Q = ${lambda.toLocaleString('uk-UA')} × ${m} = <strong>${Q.toLocaleString('uk-UA')} Дж</strong>`;
+            if (Q >= 1000) result += ` = <strong>${(Q/1000).toFixed(2)} кДж</strong>`;
+            result += `<br><small>🧊 Теплота поглинається при плавленні (температура не змінюється!)</small>`;
+            
+            showResult('melt-result', result, 'var(--secondary)');
+        }
+
+        function calculateBoiling() {
+            const m = parseFloat(document.getElementById('boil-mass').value);
+            let L = document.getElementById('boil-L').value;
+            if (L === 'custom') L = parseFloat(document.getElementById('boil-custom-L').value);
+            else L = parseFloat(L);
+            
+            if (isNaN(m) || isNaN(L)) {
+                showResult('boil-result', '⚠️ Будь ласка, заповніть усі поля!', 'var(--danger)');
+                return;
+            }
+            
+            const Q = L * m;
+            let result = `Q = ${L.toLocaleString('uk-UA')} × ${m} = <strong>${Q.toLocaleString('uk-UA')} Дж</strong>`;
+            if (Q >= 1000) result += ` = <strong>${(Q/1000).toFixed(2)} кДж</strong>`;
+            if (Q >= 1000000) result += ` = <strong>${(Q/1000000).toFixed(3)} МДж</strong>`;
+            result += `<br><small>💨 Теплота поглинається при випаровуванні (температура не змінюється!)</small>`;
+            
+            showResult('boil-result', result, 'var(--secondary)');
+        }
+
+        function calculateBalance() {
+            const m1 = parseFloat(document.getElementById('bal-m1').value);
+            const t1 = parseFloat(document.getElementById('bal-t1').value);
+            const m2 = parseFloat(document.getElementById('bal-m2').value);
+            const t2 = parseFloat(document.getElementById('bal-t2').value);
+            
+            if (isNaN(m1) || isNaN(t1) || isNaN(m2) || isNaN(t2)) {
+                showResult('balance-result', '⚠️ Будь ласка, заповніть усі поля!', 'var(--danger)');
+                return;
+            }
+            
+            const tFinal = (m1 * t1 + m2 * t2) / (m1 + m2);
+            const Q1 = 4200 * m1 * (t1 - tFinal);
+            const Q2 = 4200 * m2 * (tFinal - t2);
+            
+            let result = `t = (${m1}×${t1} + ${m2}×${t2}) / (${m1} + ${m2}) = <strong>${tFinal.toFixed(1)}°C</strong>`;
+            result += `<br><small>Q₁(віддане) = ${Q1.toFixed(0)} Дж | Q₂(отримане) = ${Q2.toFixed(0)} Дж</small>`;
+            result += `<br><small>⚖️ Тепловий баланс виконується: Q₁ = Q₂</small>`;
+            
+            showResult('balance-result', result, 'var(--secondary)');
+        }
+
+        function showResult(id, html, color) {
+            const el = document.getElementById(id);
+            el.innerHTML = html;
+            el.style.color = color;
+            el.classList.add('show');
+        }
+
+        // Accordion
+        function toggleAccordion(header) {
+            const item = header.parentElement;
+            const isOpen = item.classList.contains('open');
+            document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('open'));
+            if (!isOpen) item.classList.add('open');
+        }
+
+        // Quiz
+        const quizQuestions = [
+            {
+                question: "Що таке внутрішня енергія тіла?",
+                options: [
+                    "Енергія руху тіла як цілого",
+                    "Сумарна енергія всіх частинок тіла (кінетична + потенціальна)",
+                    "Енергія, яку тіло має завдяки своєму положенню",
+                    "Енергія хімічних зв'язків"
+                ],
+                correct: 1,
+                explanation: "Внутрішня енергія — це сума кінетичної енергії теплового руху частинок та потенціальної енергії їх взаємодії."
+            },
+            {
+                question: "Яка формула для розрахунку кількості теплоти при нагріванні?",
+                options: [
+                    "Q = λ · m",
+                    "Q = L · m",
+                    "Q = c · m · Δt",
+                    "Q = q · m"
+                ],
+                correct: 2,
+                explanation: "Q = cmΔt — основна формула, де c — питома теплоємність, m — маса, Δt — зміна температури."
+            },
+            {
+                question: "Чому вода використовується для терморегуляції організму?",
+                options: [
+                    "Вона дешева",
+                    "Вона має дуже високу питому теплоємність (4200 Дж/(кг·°C))",
+                    "Вона швидко нагрівається",
+                    "Вона не випаровується"
+                ],
+                correct: 1,
+                explanation: "Завдяки високій теплоємності вода поглинає багато теплоти при незначній зміні температури, стабілізуючи температуру тіла."
+            },
+            {
+                question: "Що відбувається з температурою тіла під час плавлення?",
+                options: [
+                    "Зростає",
+                    "Зменшується",
+                    "Залишається сталою",
+                    "Спочатку зростає, потім зменшується"
+                ],
+                correct: 2,
+                explanation: "Під час фазового переходу (плавлення, кипіння) температура не змінюється. Вся енергія йде на руйнування/утворення зв'язків."
+            },
+            {
+                question: "Який спосіб теплопередачі здійснюється через безпосередній контакт тіл?",
+                options: [
+                    "Конвекція",
+                    "Випромінювання",
+                    "Теплопровідність",
+                    "Випаровування"
+                ],
+                correct: 2,
+                explanation: "Теплопровідність — передача енергії від більш нагрітих ділянок до менш нагрітих при безпосередньому контакті (наприклад, грілка на тілі)."
+            },
+            {
+                question: "Скільки теплоти потрібно для нагрівання 2 кг води від 20°C до 70°C? (c = 4200 Дж/(кг·°C))",
+                options: [
+                    "42 000 Дж",
+                    "420 000 Дж",
+                    "84 000 Дж",
+                    "840 000 Дж"
+                ],
+                correct: 1,
+                explanation: "Q = cmΔt = 4200 × 2 × (70−20) = 4200 × 2 × 50 = 420 000 Дж = 420 кДж"
+            },
+            {
+                question: "Чому при лихоманці протирають шкіру спиртом?",
+                options: [
+                    "Спирт зігріває шкіру",
+                    "Спирт швидко випаровується, поглинаючи теплоту від тіла",
+                    "Спирт вбиває бактерії",
+                    "Спирт розширює судини"
+                ],
+                correct: 1,
+                explanation: "При випаровуванні спирту (L = 860 кДж/кг) поглинається теплота від шкіри, що охолоджує тіло хворого."
+            },
+            {
+                question: "Перший закон термодинаміки записується як:",
+                options: [
+                    "Q = cmΔt",
+                    "ΔU = Q + A",
+                    "PV = nRT",
+                    "F = ma"
+                ],
+                correct: 1,
+                explanation: "ΔU = Q + A — зміна внутрішньої енергії дорівнює сумі отриманої теплоти та роботи зовнішніх сил."
+            },
+            {
+                question: "Пацієнту вводять 1 л фізрозчину при 20°C. Скільки теплоти 'забере' розчин від тіла (37°C)? (c ≈ 4000 Дж/(кг·°C))",
+                options: [
+                    "68 000 Дж",
+                    "6 800 Дж",
+                    "680 000 Дж",
+                    "17 000 Дж"
+                ],
+                correct: 0,
+                explanation: "Q = cmΔt = 4000 × 1 × (37−20) = 4000 × 17 = 68 000 Дж = 68 кДж. Тому розчини підігрівають!"
+            },
+            {
+                question: "Яка питома теплота плавлення льоду?",
+                options: [
+                    "2 260 000 Дж/кг",
+                    "334 000 Дж/кг",
+                    "4200 Дж/(кг·°C)",
+                    "860 000 Дж/кг"
+                ],
+                correct: 1,
+                explanation: "λ(льоду) = 334 000 Дж/кг. Це означає, що для плавлення 1 кг льоду при 0°C потрібно 334 кДж теплоти."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+        function renderQuiz() {
+            const container = document.getElementById('quizContent');
+            
+            if (currentQuestion >= quizQuestions.length) {
+                const percentage = Math.round((score / quizQuestions.length) * 100);
+                let message = '';
+                let emoji = '';
+                if (percentage >= 90) { message = 'Відмінно! Ви чудово засвоїли матеріал!'; emoji = '🏆'; }
+                else if (percentage >= 70) { message = 'Добре! Є невеликі прогалини, але загалом добре!'; emoji = '👍'; }
+                else if (percentage >= 50) { message = 'Задовільно. Рекомендуємо повторити теорію.'; emoji = '📖'; }
+                else { message = 'Потрібно повторити матеріал. Не здавайтесь!'; emoji = '💪'; }
+                
+                container.innerHTML = `
+                    <div class="quiz-score">
+                        <div class="score-circle">${score}/${quizQuestions.length}</div>
+                        <h3>${emoji} ${message}</h3>
+                        <p style="margin-top: 1rem; color: var(--text-light);">Правильних відповідей: ${score} з ${quizQuestions.length} (${percentage}%)</p>
+                        <button class="btn-reset" onclick="restartQuiz()">🔄 Пройти тест ще раз</button>
+                    </div>
+                `;
+                document.getElementById('quizProgressBar').style.width = '100%';
+                return;
+            }
+
+            const q = quizQuestions[currentQuestion];
+            answered = false;
+            
+            document.getElementById('quizProgressBar').style.width = ((currentQuestion + 1) / quizQuestions.length * 100) + '%';
+            
+            let optionsHtml = q.options.map((opt, i) => 
+                `<button class="quiz-option" onclick="selectAnswer(${i})">${opt}</button>`
+            ).join('');
+            
+            container.innerHTML = `
+                <div class="quiz-question">
+                    <span class="q-number">Питання ${currentQuestion + 1}/${quizQuestions.length}:</span>
+                    ${q.question}
+                </div>
+                <div class="quiz-options">${optionsHtml}</div>
+                <div class="quiz-feedback" id="quizFeedback"></div>
+                <button class="quiz-next" id="quizNext" onclick="nextQuestion()">Наступне питання →</button>
+            `;
+        }
+
+        function selectAnswer(index) {
+            if (answered) return;
+            answered = true;
+            
+            const q = quizQuestions[currentQuestion];
+            const options = document.querySelectorAll('.quiz-option');
+            const feedback = document.getElementById('quizFeedback');
+            const nextBtn = document.getElementById('quizNext');
+            
+            options.forEach((opt, i) => {
+                opt.classList.add('disabled');
+                if (i === q.correct) opt.classList.add('correct');
+                if (i === index && i !== q.correct) opt.classList.add('wrong');
+            });
+            
+            if (index === q.correct) {
+                score++;
+                feedback.className = 'quiz-feedback show correct';
+                feedback.innerHTML = `✅ <strong>Правильно!</strong> ${q.explanation}`;
+            } else {
+                feedback.className = 'quiz-feedback show wrong';
+                feedback.innerHTML = `❌ <strong>Неправильно.</strong> ${q.explanation}`;
+            }
+            
+            nextBtn.classList.add('show');
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            renderQuiz();
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            renderQuiz();
+        }
+
+        // Initialize quiz
+        renderQuiz();
+
+        // Handle window resize for molecules
+        window.addEventListener('resize', () => {
+            createMolecules();
+        });
+    </script>
+</body>
+</html>
